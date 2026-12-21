@@ -21,6 +21,7 @@ Thumbs.db
 .vscode/
 
 # Logs and local artifacts
+ml-course/**/figures/
 *.log
 wandb/
 runs/
