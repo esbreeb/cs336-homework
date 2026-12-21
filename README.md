@@ -15,5 +15,6 @@ Personal workspace for [CS336](https://stanford-cs336.github.io/spring2025/) ass
 | `lectures/02-resources/` | Lecture 2 homework: problem, complete `answer.py`, blank `resources.py` |
 | `notes/` | Course notes |
 | `resources/` | References, links, and shared materials |
+| `experiments/order_capacity/` | CPU toy tests for distillation order (H1, H3) |
 
 Each assignment directory holds its own README (and logbook where applicable). Lecture homework is a short exercise matched to that lecture. The assignment directories hold the full coursework.
