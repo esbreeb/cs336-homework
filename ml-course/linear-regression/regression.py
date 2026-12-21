@@ -1,8 +1,9 @@
-"""期末实验线性回归的提交实现。题目在 problem.md，对照实现在 answer.py。
+"""期末实验线性回归的留空代码。题目在 problem.md，完整实现在 answer.py。
 
-解析解用带截距的最小二乘。梯度下降在均方误差上手写梯度，从全零参数开始。
+只实现标了 NotImplementedError 的函数和类，不要改函数签名和文末自测。
+梯度用手写公式，不要用自动求导。scikit-learn 只出现在自测的对照里。
 运行：python3 regression.py
-通过时打印 ok，并把损失曲线和测试对比图写到 figures/。
+填完后打印 ok，并把损失曲线和测试对比图写到 figures/。
 """
 
 from __future__ import annotations
@@ -25,33 +26,16 @@ def standardize_train_test(
 
     返回标准化后的训练集、测试集、均值、标准差。
     """
-    mean = np.asarray(x_train, dtype=float).mean(axis=0)
-    std = np.asarray(x_train, dtype=float).std(axis=0)
-    safe_std = np.where(std == 0.0, 1.0, std)
-    x_train_s = (np.asarray(x_train, dtype=float) - mean) / safe_std
-    x_test_s = (np.asarray(x_test, dtype=float) - mean) / safe_std
-    return x_train_s, x_test_s, mean, safe_std
+    raise NotImplementedError
 
 
 def mean_squared_error(y_true: np.ndarray, y_pred: np.ndarray) -> float:
-    err = np.asarray(y_true, dtype=float) - np.asarray(y_pred, dtype=float)
-    return float(np.mean(err**2))
+    raise NotImplementedError
 
 
 def r2_score(y_true: np.ndarray, y_pred: np.ndarray) -> float:
     """1 - 残差平方和 / 总平方和。总平方和为 0 时返回 0。"""
-    y_true = np.asarray(y_true, dtype=float)
-    y_pred = np.asarray(y_pred, dtype=float)
-    ss_res = np.sum((y_true - y_pred) ** 2)
-    ss_tot = np.sum((y_true - y_true.mean()) ** 2)
-    if ss_tot == 0.0:
-        return 0.0
-    return float(1.0 - ss_res / ss_tot)
-
-
-def _add_bias(x: np.ndarray) -> np.ndarray:
-    x = np.asarray(x, dtype=float)
-    return np.hstack([np.ones((len(x), 1)), x])
+    raise NotImplementedError
 
 
 class LinearRegressionClosedForm:
@@ -61,15 +45,10 @@ class LinearRegressionClosedForm:
         self.weights: np.ndarray | None = None
 
     def fit(self, x: np.ndarray, y: np.ndarray) -> LinearRegressionClosedForm:
-        design = _add_bias(x)
-        target = np.asarray(y, dtype=float)
-        self.weights = np.linalg.lstsq(design, target, rcond=None)[0]
-        return self
+        raise NotImplementedError
 
     def predict(self, x: np.ndarray) -> np.ndarray:
-        if self.weights is None:
-            raise RuntimeError("fit before predict")
-        return _add_bias(x) @ self.weights
+        raise NotImplementedError
 
 
 class LinearRegressionGD:
@@ -82,39 +61,15 @@ class LinearRegressionGD:
         self.loss_history: list[float] = []
 
     def fit(self, x: np.ndarray, y: np.ndarray) -> LinearRegressionGD:
-        design = _add_bias(x)
-        target = np.asarray(y, dtype=float)
-        weights = np.zeros(design.shape[1])
-        history: list[float] = []
-        n = len(target)
-        for _ in range(self.epochs):
-            pred = design @ weights
-            err = pred - target
-            history.append(float(np.mean(err**2)))
-            grad = (2.0 / n) * (design.T @ err)
-            weights = weights - self.lr * grad
-        self.weights = weights
-        self.loss_history = history
-        return self
+        raise NotImplementedError
 
     def predict(self, x: np.ndarray) -> np.ndarray:
-        if self.weights is None:
-            raise RuntimeError("fit before predict")
-        return _add_bias(x) @ self.weights
+        raise NotImplementedError
 
 
 def plot_loss_curve(history: list[float], path: str | Path) -> None:
     """画出梯度下降的训练损失曲线，并保存到 path。"""
-    path = Path(path)
-    path.parent.mkdir(parents=True, exist_ok=True)
-    fig, ax = plt.subplots(figsize=(7, 4))
-    ax.plot(history)
-    ax.set_xlabel("epoch")
-    ax.set_ylabel("train MSE")
-    ax.set_title("Linear regression GD")
-    fig.tight_layout()
-    fig.savefig(path, dpi=120)
-    plt.close(fig)
+    raise NotImplementedError
 
 
 def plot_metric_bars(
@@ -125,21 +80,7 @@ def plot_metric_bars(
     ylabel: str,
 ) -> None:
     """并排画出自己的测试指标和 sklearn 的测试指标，并保存到 path。"""
-    path = Path(path)
-    path.parent.mkdir(parents=True, exist_ok=True)
-    index = np.arange(len(labels))
-    width = 0.36
-    fig, ax = plt.subplots(figsize=(7, 4))
-    ax.bar(index - width / 2, ours, width, label="ours")
-    ax.bar(index + width / 2, baseline, width, label="sklearn")
-    ax.set_xticks(index)
-    ax.set_xticklabels(labels)
-    ax.set_ylabel(ylabel)
-    ax.set_title("Test metrics")
-    ax.legend()
-    fig.tight_layout()
-    fig.savefig(path, dpi=120)
-    plt.close(fig)
+    raise NotImplementedError
 
 
 def _dataset():

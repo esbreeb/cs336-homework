@@ -6,7 +6,7 @@
 
 ```bash
 python3 answer.py        # 答案模版，打印 ok，并写出 figures/
-python3 regression.py    # 提交实现，打印 ok，并写出 figures/
+python3 regression.py    # 留空文件填完后也应打印 ok
 ```
 
 正式提交用 [`linear_regression.ipynb`](linear_regression.ipynb)。
@@ -17,9 +17,9 @@ python3 regression.py    # 提交实现，打印 ok，并写出 figures/
 | --- | --- |
 | `problem.md` | 题目。 |
 | [`answer.py`](answer.py) | 答案模版。完整可运行的实现。 |
-| [`regression.py`](regression.py) | 同一套接口的提交实现。 |
+| [`regression.py`](regression.py) | 留空的代码。把标了 `NotImplementedError` 的函数和类填上。 |
 
-两个 Python 文件的接口一致。不要改函数签名和文末 `_self_check`。
+两个 Python 文件的接口一致。在编辑器里对它们做 diff，差的就是要写的函数体。不要改 `regression.py` 的函数签名和文末 `_self_check`。
 
 ## 要做的内容
 
